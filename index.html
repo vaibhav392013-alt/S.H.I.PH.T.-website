@@ -1,0 +1,1558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e0b">
+<title>S.H.I.F.T. — Engineering a Cooler Future</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080e0b;
+  --surface:#101a14;
+  --surface2:#152219;
+  --green:#c5f58b;
+  --green2:#8dbf69;
+  --white:#f3f3e9;
+  --muted:#929e94;
+  --line:rgba(255,255,255,.12);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button { font-family:inherit; }
+
+::selection {
+  background:var(--green);
+  color:var(--bg);
+}
+
+.container {
+  width:min(1180px,88%);
+  margin:auto;
+}
+
+section {
+  padding:130px 0;
+  position:relative;
+}
+
+h1,h2,h3,.brand {
+  font-family:'Space Grotesk',sans-serif;
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+
+.eyebrow:before {
+  content:"";
+  width:30px;
+  height:1px;
+  background:var(--green);
+}
+
+.section-title {
+  font-size:clamp(43px,6.5vw,82px);
+  line-height:.99;
+  letter-spacing:-4px;
+  font-weight:600;
+}
+
+.section-title span {
+  color:var(--green);
+}
+
+.description {
+  max-width:610px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-top:25px;
+}
+
+/* NAVIGATION */
+
+nav {
+  position:fixed;
+  z-index:100;
+  width:100%;
+  height:80px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(8,14,11,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.brand span { color:var(--green); }
+
+.nav-links {
+  display:flex;
+  gap:27px;
+}
+
+.nav-links a {
+  color:#b4c0b5;
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--green); }
+
+.nav-cta {
+  border:1px solid var(--green);
+  padding:12px 17px;
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.nav-cta:hover {
+  color:var(--bg);
+  background:var(--green);
+}
+
+/* HERO */
+
+.hero {
+  min-height:900px;
+  height:100vh;
+  max-height:1100px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding-top:80px;
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(142,205,102,.13),transparent 35%),
+    radial-gradient(ellipse at 20% 90%,rgba(77,130,82,.12),transparent 40%),
+    var(--bg);
+}
+
+.hero-grid {
+  position:absolute;
+  inset:0;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size:75px 75px;
+  mask-image:linear-gradient(to right,transparent,black);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+}
+
+.hero-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:var(--green);
+  border:1px solid rgba(197,245,139,.3);
+  padding:11px 15px;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-bottom:45px;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 14px var(--green);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity:.25; }
+}
+
+.hero h1 {
+  font-size:clamp(85px,14vw,175px);
+  line-height:.79;
+  letter-spacing:-11px;
+  font-weight:700;
+}
+
+.hero h1 .second {
+  display:block;
+  color:var(--green);
+  margin-top:15px;
+}
+
+.hero-bottom-line {
+  height:1px;
+  width:100%;
+  max-width:720px;
+  background:linear-gradient(90deg,var(--green),transparent);
+  margin-top:45px;
+}
+
+.hero-description {
+  max-width:540px;
+  font-size:15px;
+  line-height:1.9;
+  color:#b6c2b8;
+  margin-top:28px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:15px;
+  margin-top:35px;
+}
+
+.button {
+  display:inline-block;
+  padding:16px 23px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  transition:.3s;
+}
+
+.button-primary {
+  background:var(--green);
+  color:var(--bg);
+}
+
+.button-primary:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px rgba(197,245,139,.2);
+}
+
+.button-secondary {
+  border:1px solid var(--line);
+}
+
+.button-secondary:hover {
+  border-color:var(--green);
+  color:var(--green);
+}
+
+.hero-meta {
+  position:absolute;
+  bottom:35px;
+  left:7%;
+  right:7%;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+/* ORBIT GRAPHIC */
+
+.orbit {
+  position:absolute;
+  width:390px;
+  height:390px;
+  right:10%;
+  top:27%;
+  border:1px solid rgba(197,245,139,.15);
+  border-radius:50%;
+  animation:rotate 35s linear infinite;
+}
+
+.orbit:before,
+.orbit:after {
+  content:"";
+  position:absolute;
+  border:1px solid rgba(197,245,139,.15);
+  border-radius:50%;
+  inset:35px;
+}
+
+.orbit:after { inset:85px; }
+
+.orbit-core {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--green),#527b43 55%,transparent 75%);
+  box-shadow:0 0 90px rgba(197,245,139,.25);
+}
+
+.orbit-point {
+  position:absolute;
+  top:12%;
+  left:50%;
+  width:11px;
+  height:11px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 20px var(--green);
+}
+
+@keyframes rotate {
+  to { transform:rotate(360deg); }
+}
+
+/* INTRO BAND */
+
+.band {
+  background:var(--green);
+  color:#10180e;
+  padding:24px 0;
+  overflow:hidden;
+}
+
+.band-inner {
+  display:flex;
+  justify-content:space-around;
+  gap:40px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+
+/* PROBLEM */
+
+.problem {
+  background:var(--bg);
+}
+
+.problem-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+  margin-top:65px;
+}
+
+.problem-quote {
+  font-family:'Space Grotesk';
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.2;
+  letter-spacing:-2px;
+}
+
+.problem-quote span { color:var(--green); }
+
+.problem-text {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.problem-text p { margin-bottom:20px; }
+
+.stat-line {
+  margin-top:35px;
+  border-top:1px solid var(--line);
+  padding-top:25px;
+}
+
+.stat-line strong {
+  display:block;
+  color:var(--green);
+  font-family:'Space Grotesk';
+  font-size:54px;
+}
+
+.stat-line small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:5px;
+}
+
+/* CENTRAL IDEA */
+
+.idea {
+  background:#0e1811;
+  text-align:center;
+}
+
+.idea .section-title {
+  max-width:900px;
+  margin:auto;
+}
+
+.idea .description {
+  margin:25px auto 0;
+}
+
+.idea-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin-top:70px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.idea-item {
+  padding:40px 30px;
+  text-align:left;
+  border-right:1px solid var(--line);
+  transition:.4s;
+}
+
+.idea-item:last-child { border:0; }
+
+.idea-item:hover { background:rgba(197,245,139,.04); }
+
+.idea-item span {
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.idea-item h3 {
+  font-size:24px;
+  margin:28px 0 15px;
+}
+
+.idea-item p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* PCM */
+
+.technology {
+  background:
+    radial-gradient(ellipse at 90% 50%,rgba(197,245,139,.09),transparent 40%),
+    var(--bg);
+}
+
+.technology-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+  margin-top:65px;
+  align-items:center;
+}
+
+.thermal-graphic {
+  min-height:440px;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(135deg,rgba(197,245,139,.07),transparent),
+    #0d1710;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.thermal-graphic:before {
+  content:"";
+  position:absolute;
+  inset:30px;
+  border:1px solid rgba(197,245,139,.12);
+}
+
+.thermal-core {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,#d3fba1 0%,#88b86c 22%,#294e30 55%,transparent 70%);
+  box-shadow:0 0 90px rgba(197,245,139,.22);
+  animation:breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { transform:scale(1.15); opacity:.7; }
+}
+
+.thermal-label {
+  position:absolute;
+  bottom:30px;
+  left:30px;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--green);
+}
+
+.thermal-label small {
+  display:block;
+  margin-top:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+.technology-copy h3 {
+  font-size:32px;
+  line-height:1.25;
+  margin-bottom:22px;
+}
+
+.technology-copy p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.steps {
+  margin-top:35px;
+  border-left:1px solid var(--green);
+  padding-left:25px;
+}
+
+.step {
+  margin-bottom:28px;
+}
+
+.step strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.step small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* INTEGRATED FEATURES */
+
+.features {
+  background:#0e1811;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:60px;
+}
+
+.feature-card {
+  min-height:235px;
+  padding:35px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  position:relative;
+  transition:.4s;
+}
+
+.feature-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--green);
+}
+
+.feature-number {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.feature-card h3 {
+  font-size:25px;
+  margin:28px 0 14px;
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:440px;
+}
+
+/* FOUR HOUSES */
+
+.houses {
+  background:var(--bg);
+}
+
+.house-intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:40px;
+}
+
+.house-intro .description {
+  max-width:390px;
+  margin:0;
+}
+
+.house-list {
+  margin-top:65px;
+  border-top:1px solid var(--line);
+}
+
+.house {
+  display:grid;
+  grid-template-columns:80px 1.1fr 1fr;
+  gap:35px;
+  padding:38px 15px;
+  align-items:start;
+  border-bottom:1px solid var(--line);
+  transition:.35s;
+}
+
+.house:hover {
+  background:rgba(197,245,139,.035);
+  padding-left:28px;
+}
+
+.house-number {
+  font-family:'Space Grotesk';
+  font-size:27px;
+  color:var(--green);
+}
+
+.house-name h3 {
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.house-name span {
+  color:var(--green);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.house-details {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.house-tag {
+  display:inline-block;
+  margin-top:12px;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  color:#c3d3c1;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* EXPERIMENTAL RESULTS */
+
+.results {
+  background:#101b13;
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:60px;
+}
+
+.result {
+  padding:42px;
+  background:#142119;
+  border:1px solid rgba(197,245,139,.2);
+}
+
+.result small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  line-height:1.8;
+}
+
+.result strong {
+  display:block;
+  font-family:'Space Grotesk';
+  color:var(--green);
+  font-size:clamp(55px,7vw,85px);
+  margin:22px 0;
+  letter-spacing:-4px;
+}
+
+.result h3 {
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+.result p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.disclaimer {
+  margin-top:22px;
+  padding:22px;
+  border-left:2px solid var(--green);
+  background:rgba(255,255,255,.025);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+/* IMPACT */
+
+.impact {
+  background:var(--bg);
+}
+
+.impact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin-top:65px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.impact-item {
+  padding:35px 28px;
+  border-right:1px solid var(--line);
+}
+
+.impact-item:last-child { border:0; }
+
+.impact-item span {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.impact-item h3 {
+  font-size:23px;
+  margin:22px 0 14px;
+}
+
+.impact-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* VISION */
+
+.vision {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 55%,rgba(197,245,139,.13),transparent 55%),
+    #0b140e;
+  overflow:hidden;
+}
+
+.vision .container { position:relative; z-index:2; }
+
+.vision h2 {
+  font-size:clamp(55px,9vw,110px);
+  line-height:.95;
+  letter-spacing:-6px;
+}
+
+.vision h2 span { color:var(--green); }
+
+.vision p {
+  max-width:620px;
+  margin:30px auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+/* FOOTER */
+
+footer {
+  padding:55px 0;
+  background:#050a07;
+  border-top:1px solid var(--line);
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.footer-copy {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  margin-top:12px;
+}
+
+.footer-right {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* PROGRESS BAR */
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:2px;
+  width:0;
+  background:var(--green);
+  z-index:200;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .nav-links { display:none; }
+  .orbit { opacity:.3; right:-180px; }
+  .problem-grid,.technology-grid { grid-template-columns:1fr; }
+  .house-intro { display:block; }
+  .house-intro .description { margin-top:20px; }
+}
+
+@media(max-width:650px) {
+  section { padding:85px 0; }
+  nav { height:68px; padding:0 6%; }
+  .nav-cta { font-size:8px; padding:10px; }
+  .hero { min-height:780px; }
+  .hero h1 { font-size:76px; letter-spacing:-5px; }
+  .orbit { width:250px; height:250px; top:42%; right:-130px; }
+  .hero-meta { font-size:7px; }
+  .idea-grid,.feature-grid,.result-grid,.impact-grid { grid-template-columns:1fr; }
+  .idea-item,.impact-item { border-right:0; border-bottom:1px solid var(--line); }
+  .house { grid-template-columns:42px 1fr; gap:15px; }
+  .house-details { grid-column:2; }
+  .house:hover { padding-left:15px; }
+  .footer-inner { align-items:flex-start; flex-direction:column; }
+  .section-title { letter-spacing:-2px; }
+  .vision h2 { letter-spacing:-3px; }
+  .result { padding:28px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#home" class="brand">S.H.I<span>.</span>F.T.</a>
+
+  <div class="nav-links">
+    <a href="#problem">THE CHALLENGE</a>
+    <a href="#technology">TECHNOLOGY</a>
+    <a href="#houses">FOUR HOUSES</a>
+    <a href="#results">RESULTS</a>
+    <a href="#vision">VISION</a>
+  </div>
+
+  <a href="#technology" class="nav-cta">EXPLORE ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="hero-grid"></div>
+
+  <div class="orbit">
+    <div class="orbit-core"></div>
+    <div class="orbit-point"></div>
+  </div>
+
+  <div class="container hero-content">
+
+    <div class="hero-tag">
+      <span class="live-dot"></span>
+      A NEW PERSPECTIVE ON SUSTAINABLE BUILDINGS
+    </div>
+
+    <h1>
+      RETHINK
+      <span class="second">THE HEAT.</span>
+    </h1>
+
+    <div class="hero-bottom-line"></div>
+
+    <p class="hero-description">
+      Sustainable Heritage Integrated Phase Technology.
+      Bringing together phase change materials, sustainable
+      construction and passive architecture to rethink how
+      buildings respond to heat.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#technology" class="button button-primary">
+        DISCOVER S.H.I.F.T. ↗
+      </a>
+
+      <a href="#houses" class="button button-secondary">
+        EXPLORE THE FOUR HOUSES
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-meta">
+    <span>PHASE CHANGE TECHNOLOGY</span>
+    <span>THERMAL ENERGY MANAGEMENT</span>
+    <span>INDIA · INNOVATION</span>
+  </div>
+</header>
+
+<!-- BAND -->
+
+<div class="band">
+  <div class="band-inner">
+    <span>THERMAL INTELLIGENCE</span>
+    <span>✳</span>
+    <span>SUSTAINABLE MATERIALS</span>
+    <span>✳</span>
+    <span>PASSIVE ARCHITECTURE</span>
+    <span>✳</span>
+    <span>THERMAL INTELLIGENCE</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+
+<section id="problem">
+  <div class="container">
+
+    <div class="eyebrow reveal">01 / THE CHALLENGE</div>
+
+    <h2 class="section-title reveal">
+      THE WORLD IS<br>
+      GETTING <span>HOTTER.</span>
+    </h2>
+
+    <div class="problem-grid">
+
+      <div class="problem-quote reveal">
+        Cooling our homes should not mean
+        <span>heating our planet.</span>
+      </div>
+
+      <div class="problem-text reveal">
+
+        <p>
+          Rising temperatures and extreme heat are placing
+          increasing pressure on homes, communities and
+          urban infrastructure.
+        </p>
+
+        <p>
+          Conventional tin-roof structures can become
+          uncomfortable under intense solar exposure.
+          Even masonry buildings can experience substantial
+          indoor heat accumulation.
+        </p>
+
+        <p>
+          Mechanical cooling offers relief, but it requires
+          electricity. Depending on the energy source,
+          increased cooling demand can also increase
+          associated greenhouse-gas emissions.
+        </p>
+
+        <p>
+          Conventional insulation slows heat transfer,
+          but does not necessarily store large amounts of
+          thermal energy through a phase transition.
+        </p>
+
+        <div class="stat-line">
+          <strong>57%</strong>
+          <small>
+            of Indian districts were identified as facing
+            high to very high extreme-heat risk in a
+            CEEW district-level assessment.
+          </small>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEA -->
+
+<section class="idea">
+  <div class="container">
+
+    <div class="eyebrow reveal">02 / OUR APPROACH</div>
+
+    <h2 class="section-title reveal">
+      DON'T JUST BLOCK THE HEAT.<br>
+      <span>MANAGE IT.</span>
+    </h2>
+
+    <p class="description reveal">
+      S.H.I.F.T. explores a building system where thermal
+      storage, material innovation and passive design
+      work together.
+    </p>
+
+    <div class="idea-grid">
+
+      <div class="idea-item reveal">
+        <span>01 / ABSORB</span>
+        <h3>Capture Thermal Energy</h3>
+        <p>
+          PCM absorbs thermal energy as it undergoes
+          a phase transition.
+        </p>
+      </div>
+
+      <div class="idea-item reveal">
+        <span>02 / STORE</span>
+        <h3>Store Latent Heat</h3>
+        <p>
+          Thermal energy is stored during melting without
+          requiring an equally large rise in material
+          temperature.
+        </p>
+      </div>
+
+      <div class="idea-item reveal">
+        <span>03 / RELEASE</span>
+        <h3>Manage Temperature</h3>
+        <p>
+          When conditions permit, the material releases
+          stored energy as it solidifies, supporting
+          thermal regulation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="technology" id="technology">
+  <div class="container">
+
+    <div class="eyebrow reveal">03 / THE CORE TECHNOLOGY</div>
+
+    <h2 class="section-title reveal">
+      THE SCIENCE OF<br>
+      <span>PHASE CHANGE.</span>
+    </h2>
+
+    <p class="description reveal">
+      At the heart of S.H.I.F.T. lies Phase Change Material
+      (PCM), a technology that uses latent heat to store
+      and release thermal energy.
+    </p>
+
+    <div class="technology-grid">
+
+      <div class="thermal-graphic reveal">
+        <div class="thermal-core"></div>
+
+        <div class="thermal-label">
+          PHASE CHANGE MATERIAL
+          <small>LATENT HEAT STORAGE SYSTEM</small>
+        </div>
+      </div>
+
+      <div class="technology-copy reveal">
+
+        <h3>Energy stored through a change of state.</h3>
+
+        <p>
+          Ordinary materials mainly store sensible heat,
+          changing their temperature as energy is absorbed.
+        </p>
+
+        <p>
+          Phase Change Materials can absorb or release
+          substantial latent heat during a transition
+          between solid and liquid states.
+        </p>
+
+        <div class="steps">
+
+          <div class="step">
+            <strong>01. HEATING & MELTING</strong>
+            <small>
+              PCM absorbs incoming thermal energy and
+              melts near its transition temperature.
+            </small>
+          </div>
+
+          <div class="step">
+            <strong>02. LATENT HEAT STORAGE</strong>
+            <small>
+              Energy is stored during the phase transition
+              with relatively little temperature change.
+            </small>
+          </div>
+
+          <div class="step">
+            <strong>03. COOLING & SOLIDIFICATION</strong>
+            <small>
+              When surrounding conditions cool sufficiently,
+              PCM solidifies and releases stored energy.
+            </small>
+          </div>
+
+        </div>
+
+        <p>
+          Effective performance depends on the PCM's
+          transition temperature, quantity, placement
+          and ability to complete its thermal cycle.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATED FEATURES -->
+
+<section class="features">
+  <div class="container">
+
+    <div class="eyebrow reveal">04 / THE INTEGRATED INNOVATION</div>
+
+    <h2 class="section-title reveal">
+      MORE THAN ONE<br>
+      <span>COOLING STRATEGY.</span>
+    </h2>
+
+    <p class="description reveal">
+      Traditional architectural elements already have
+      valuable environmental functions. Our idea is to
+      integrate them with PCM and sustainable material
+      development into one coordinated building concept.
+    </p>
+
+    <div class="feature-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-number">01 / MATERIAL SCIENCE</div>
+        <h3>Agricultural-Waste Bricks</h3>
+        <p>
+          Experimental bricks developed using wheat straw
+          (parali), mud, fine sand, limestone and neem leaves.
+          This explores the utilisation of agricultural
+          residues in sustainable construction.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-number">02 / THERMAL ENERGY</div>
+        <h3>PCM Integration</h3>
+        <p>
+          Phase Change Material incorporated into the
+          building concept to investigate latent heat
+          storage and indoor temperature regulation.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-number">03 / AIR MOVEMENT</div>
+        <h3>Wind-Catching Towers</h3>
+        <p>
+          Architectural structures designed to capture
+          available outdoor airflow and support natural
+          ventilation.
+        </p>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-number">04 / SOLAR CONTROL</div>
+        <h3>Jaali & Chhajjas</h3>
+        <p>
+          Perforated screens and extended projections
+          help limit direct solar exposure while allowing
+          daylight and ventilation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOUR HOUSES -->
+
+<section class="houses" id="houses">
+  <div class="container">
+
+    <div class="eyebrow reveal">05 / EXPERIMENTAL DESIGN</div>
+
+    <div class="house-intro">
+      <h2 class="section-title reveal">
+        FOUR HOUSES.<br>
+        <span>ONE QUESTION.</span>
+      </h2>
+
+      <p class="description reveal">
+        How do construction materials, PCM integration
+        and building design influence thermal performance?
+        We explore this through four comparative models.
+      </p>
+    </div>
+
+    <div class="house-list">
+
+      <div class="house reveal">
+        <div class="house-number">01</div>
+
+        <div class="house-name">
+          <h3>Conventional Tin House</h3>
+          <span>BASELINE MODEL A</span>
+          <div class="house-tag">WITHOUT PCM</div>
+        </div>
+
+        <div class="house-details">
+          A basic metal-roof and metal-wall structure.
+          It serves as the reference model for understanding
+          the thermal behaviour of a conventional tin shelter.
+        </div>
+      </div>
+
+      <div class="house reveal">
+        <div class="house-number">02</div>
+
+        <div class="house-name">
+          <h3>PCM Tin House</h3>
+          <span>THERMAL STORAGE MODEL</span>
+          <div class="house-tag">WITH PCM</div>
+        </div>
+
+        <div class="house-details">
+          A comparable tin structure incorporating PCM
+          beneath the roof. This model investigates the
+          potential of phase change technology to moderate
+          temperature fluctuations in lightweight shelters.
+        </div>
+      </div>
+
+      <div class="house reveal">
+        <div class="house-number">03</div>
+
+        <div class="house-name">
+          <h3>Conventional Masonry House</h3>
+          <span>BASELINE MODEL B</span>
+          <div class="house-tag">BRICK & CONCRETE</div>
+        </div>
+
+        <div class="house-details">
+          A conventional brick-and-concrete building without
+          PCM. It provides a reference for comparing
+          conventional masonry with the integrated S.H.I.F.T.
+          construction concept.
+        </div>
+      </div>
+
+      <div class="house reveal">
+        <div class="house-number">04</div>
+
+        <div class="house-name">
+          <h3>The S.H.I.F.T. House</h3>
+          <span>INTEGRATED INNOVATION MODEL</span>
+          <div class="house-tag">PCM + SUSTAINABLE DESIGN</div>
+        </div>
+
+        <div class="house-details">
+          An integrated model combining PCM with
+          experimental wheat-straw-based bricks made using
+          mud, fine sand, limestone and neem leaves.
+          The architectural concept also incorporates
+          wind catchers, jaali screens and chhajjas.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+
+<section class="results" id="results">
+  <div class="container">
+
+    <div class="eyebrow reveal">06 / EXPERIMENTAL OBSERVATIONS</div>
+
+    <h2 class="section-title reveal">
+      THE NUMBERS<br>
+      <span>BEHIND THE IDEA.</span>
+    </h2>
+
+    <p class="description reveal">
+      Our preliminary physical-model experiments showed
+      encouraging differences in temperature between
+      the comparative structures.
+    </p>
+
+    <div class="result-grid">
+
+      <div class="result reveal">
+        <small>
+          PCM TIN HOUSE VS CONVENTIONAL TIN HOUSE
+        </small>
+
+        <strong>10–12°C</strong>
+
+        <h3>Observed Temperature Difference</h3>
+
+        <p>
+          Preliminary difference reported in our
+          comparative tin-house experiment.
+        </p>
+      </div>
+
+      <div class="result reveal">
+        <small>
+          S.H.I.F.T. HOUSE VS CONVENTIONAL MASONRY HOUSE
+        </small>
+
+        <strong>15–20°C</strong>
+
+        <h3>Observed Temperature Difference</h3>
+
+        <p>
+          Preliminary difference reported in our
+          integrated-model comparison.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="disclaimer reveal">
+      EXPERIMENTAL NOTE — These figures represent
+      preliminary observations from our physical scale
+      models, not validated full-scale building results.
+      Temperature differences depend on exposure,
+      testing duration, sensor location, material
+      properties and experimental conditions. Further
+      controlled testing is required to isolate the
+      contribution of individual components.
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+
+<section class="impact">
+  <div class="container">
+
+    <div class="eyebrow reveal">07 / THE POTENTIAL IMPACT</div>
+
+    <h2 class="section-title reveal">
+      A DIFFERENT WAY<br>
+      TO BUILD <span>TOMORROW.</span>
+    </h2>
+
+    <div class="impact-grid">
+
+      <div class="impact-item reveal">
+        <span>01 / ENVIRONMENT</span>
+        <h3>Lower Cooling Demand</h3>
+        <p>
+          Better thermal management could help reduce
+          reliance on mechanical cooling under suitable
+          conditions, potentially reducing associated
+          electricity consumption.
+        </p>
+      </div>
+
+      <div class="impact-item reveal">
+        <span>02 / AGRICULTURE</span>
+        <h3>Resource Utilisation</h3>
+        <p>
+          Exploring the use of wheat straw in construction
+          creates an opportunity to add value to agricultural
+          residues.
+        </p>
+      </div>
+
+      <div class="impact-item reveal">
+        <span>03 / ACCESSIBILITY</span>
+        <h3>Thermal Comfort</h3>
+        <p>
+          The concept explores affordable thermal-management
+          possibilities for communities living in hot
+          climates and lightweight shelters.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+
+<section class="vision" id="vision">
+  <div class="container reveal">
+
+    <div class="eyebrow" style="justify-content:center">
+      08 / THE VISION
+    </div>
+
+    <h2>
+      THE FUTURE<br>
+      IS <span>COOLER.</span>
+    </h2>
+
+    <p>
+      We envision a future where sustainable thermal
+      comfort becomes more accessible. By combining
+      phase change technology, resource-conscious
+      materials and intelligent architectural design,
+      S.H.I.F.T. explores a new direction for buildings
+      in a warming world.
+    </p>
+
+    <a href="#home" class="button button-primary">
+      RETURN TO THE BEGINNING ↑
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <div>
+      <div class="brand">S.H.I<span>.</span>F.T.</div>
+
+      <p class="footer-copy">
+        Sustainable Heritage Integrated Phase Technology.<br>
+        An experimental sustainable-building innovation project.
+      </p>
+    </div>
+
+    <div class="footer-right">
+      ENGINEERING A COOLER FUTURE.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  {threshold:0.12}
+);
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+/* SCROLL PROGRESS */
+
+window.addEventListener('scroll', () => {
+  const total =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const progress =
+    total > 0 ? (window.scrollY / total) * 100 : 0;
+
+  document.getElementById('progress')
+    .style.width = progress + '%';
+});
+
+/* SMOOTH NAVIGATION */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const target = document.querySelector(
+      link.getAttribute('href')
+    );
+
+    if(target) {
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior:'smooth'
+      });
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
